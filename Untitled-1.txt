@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aesthetic New Tab & Glass Chrome Dashboard | GNTD</title>
+  <meta
+    name="description"
+    content="GNTD is an aesthetic new tab and glass Chrome dashboard for bookmarks, widgets, visual boards, and daily productivity."
+  />
+  <link rel="canonical" href="https://gntd.us/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gntd.us/" />
+  <meta property="og:title" content="GNTD - Aesthetic New Tab & Glass Chrome Dashboard" />
+  <meta property="og:description" content="Replace your browser new tab with an aesthetic glass dashboard for bookmarks, widgets, boards, and productive focus." />
+  <meta property="og:image" content="https://gntd.us/home-hero-shot.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GNTD - Aesthetic New Tab & Glass Chrome Dashboard" />
+  <meta name="twitter:description" content="A productivity new tab for Chrome with a clean glass dashboard, visual boards, bookmarks, and cloud sync." />
+  <meta name="twitter:image" content="https://gntd.us/home-hero-shot.webp" />
+  <script type="application/ld+json" nonce="Eoi6p9ou1swJHreXhBULpw==">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "GNTD - Glass New Tab Dashboard",
+      "alternateName": "Glass New Tab Dashboard",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome, Edge, Firefox, Brave",
+      "url": "https://gntd.us/",
+      "image": "https://gntd.us/home-hero-shot.webp",
+      "description": "GNTD is an aesthetic productivity new tab and glass dashboard for Chrome that organizes bookmarks, widgets, boards, and daily workflow.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "sameAs": [
+        "https://chromewebstore.google.com/detail/iphblfpnippelmibidfaejanmnhcjdee",
+        "https://microsoftedge.microsoft.com/addons/detail/glass-new-tab-dashboard/bmdpicpbgoeeibnapgjbdmmfhcalmedl",
+        "https://addons.mozilla.org/ru/firefox/addon/glass-new-tab-dashboard/"
+      ]
+    }
+  </script>
+  <style nonce="Eoi6p9ou1swJHreXhBULpw==">
+    :root {
+      color-scheme: dark;
+      --bg: transparent;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.76);
+      --panel: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
+      --panel-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+      --border: rgba(255, 255, 255, 0.29);
+      --border-soft: rgba(255, 255, 255, 0.2);
+      --brand: #7fd4ff;
+      --brand-soft: rgba(127, 212, 255, 0.22);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: var(--bg);
+      background-size: auto;
+      background-position: center center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url('/default-bg.webp?v=20260411') center center / cover no-repeat;
+      opacity: 1;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 28, 0.36);
+      z-index: -1;
+    }
+
+    .shell {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: clamp(14px, 2.5vw, 24px) clamp(14px, 2.8vw, 30px) clamp(44px, 8vw, 78px);
+      display: grid;
+      gap: clamp(42px, 7vw, 74px);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 3;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--brand), #b5e6ff);
+      box-shadow: 0 0 18px rgba(127, 212, 255, 0.4);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 160ms ease;
+    }
+
+    .menu a:hover {
+      color: var(--text);
+    }
+
+    .btn-install {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 200ms ease, background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+      white-space: nowrap;
+    }
+
+    .chrome-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .chrome-cta-icon {
+      width: 18px;
+      height: 18px;
+      display: block;
+      object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(100%);
+      opacity: 1;
+    }
+
+    .btn-install:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
+    }
+
+    .hero {
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      padding: clamp(24px, 6vw, 64px) clamp(20px, 6vw, 70px);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 auto;
+      padding: 8px 14px;
+      width: fit-content;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.11);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      margin: 16px auto 0;
+      max-width: 16ch;
+      font-size: clamp(32px, 6vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.028em;
+    }
+
+    .highlight {
+      color: var(--brand);
+    }
+
+    .lead {
+      margin: 18px auto 0;
+      max-width: 64ch;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: clamp(15px, 2vw, 20px);
+    }
+
+    .lead .accent {
+      color: #bde9ff;
+      font-weight: 700;
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: clamp(14px, 2.8vw, 18px);
+      padding: 13px 24px;
+      min-width: 210px;
+      text-align: center;
+      transition: transform 220ms ease, background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-preview-wrap {
+      margin-top: clamp(22px, 4vw, 34px);
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-preview {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(30px, 4.5vw, 60px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: clamp(14px, 1.8vw, 18px);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: min(980px, 100%);
+      margin: 0 auto;
+    }
+
+    .feature {
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid var(--border-soft);
+      background: var(--panel-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      margin-bottom: 14px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .icon img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+      filter: brightness(0) invert(1);
+      opacity: 0.92;
+    }
+
+    .feature h2 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+
+    .feature p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .cta {
+      margin-top: 8px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: clamp(24px, 5vw, 58px) clamp(18px, 4vw, 44px);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 66px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+
+    .cta p {
+      margin: 12px auto 0;
+      max-width: 48ch;
+      color: var(--muted);
+      font-size: clamp(14px, 1.8vw, 18px);
+    }
+
+    .faq-preview-grid {
+      margin-top: 26px;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      text-align: left;
+    }
+
+    .faq-preview-item {
+      border-radius: 20px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 18px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .faq-preview-item h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .faq-preview-item p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .faq-preview-actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .faq-preview-actions .btn {
+      margin-top: 0;
+    }
+
+    .cta .btn {
+      margin-top: 22px;
+    }
+
+    .foot {
+      border-top: 1px solid var(--border-soft);
+      padding-top: clamp(20px, 3.6vw, 34px);
+      display: flex;
+      gap: 26px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .foot-brand {
+      max-width: 320px;
+    }
+
+    .foot-brand .name {
+      margin: 0 0 12px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .foot-brand p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 20px;
+      min-width: min(640px, 100%);
+      max-width: 760px;
+      flex: 1;
+    }
+
+    .links h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .links a {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .links a:hover {
+      color: var(--text);
+    }
+
+    .copyright {
+      margin-top: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      color: rgba(255, 255, 255, 0.64);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .copyright a {
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      margin-left: 10px;
+    }
+
+    .copyright a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translate3d(0, 34px, 0);
+      transition:
+        opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 760ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    .reveal-on-scroll[data-reveal="fade-left"] {
+      transform: translate3d(-30px, 20px, 0);
+    }
+
+    .reveal-on-scroll[data-reveal="fade-right"] {
+      transform: translate3d(30px, 20px, 0);
+    }
+
+    .reveal-on-scroll[data-reveal="zoom"] {
+      transform: translate3d(0, 24px, 0) scale(0.96);
+      filter: blur(8px);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+    }
+
+    .reveal-on-scroll[data-delay="1"] {
+      transition-delay: 90ms;
+    }
+
+    .reveal-on-scroll[data-delay="2"] {
+      transition-delay: 180ms;
+    }
+
+    .reveal-on-scroll[data-delay="3"] {
+      transition-delay: 270ms;
+    }
+
+    .feature.reveal-on-scroll.is-visible,
+    .faq-preview-item.reveal-on-scroll.is-visible {
+      animation: revealLift 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes revealLift {
+      0% {
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      }
+
+      55% {
+        box-shadow: 0 26px 54px rgba(0, 0, 0, 0.3);
+      }
+
+      100% {
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+      }
+
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .topbar {
+        position: relative;
+        top: 0;
+      }
+
+      .menu {
+        width: 100%;
+      }
+
+      .btn-install {
+        width: 100%;
+        text-align: center;
+      }
+
+      .links {
+        min-width: 100%;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-preview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-preview-actions {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        text-align: left;
+      }
+
+      .eyebrow {
+        margin: 0;
+      }
+
+      .hero h1,
+      .lead {
+        margin-left: 0;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+
+      .btn {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .cta {
+        text-align: left;
+      }
+
+      .cta p {
+        margin-left: 0;
+      }
+
+      .copyright {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span>GNTD</span>
+      </div>
+      <nav class="menu" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="https://gntd.us/whatsnew">Whats New</a>
+        <a href="/premium">Pricing</a>
+        <a href="/links">Reviews</a>
+        <a href="https://gntd.us/FAQ">FAQ</a>
+      </nav>
+      <a class="btn-install chrome-cta" href="/links">
+        <img class="chrome-cta-icon" src="/chrome-icon.png?v=20260411" alt="Chrome" />
+        <span>Add to Chrome</span>
+      </a>
+    </header>
+
+    <section class="hero" id="how">
+      <p class="eyebrow">Aesthetic Productivity New Tab</p>
+      <h1>
+        Glass Chrome dashboard<br />
+        for your <span class="highlight">new tab</span>
+      </h1>
+      <p class="lead">
+        GNTD turns your browser into an aesthetic new tab dashboard with
+        <span class="accent">drag and drop boards</span>,
+        <span class="accent">local first speed</span>, and
+        <span class="accent">cloud sync</span> for daily productivity.
+      </p>
+      <div class="actions">
+        <a class="btn chrome-cta" href="/links">
+          <img class="chrome-cta-icon" src="/chrome-icon.png?v=20260411" alt="Chrome" />
+          <span>Add to Chrome</span>
+        </a>
+        <a class="btn secondary" href="/premium">See pricing</a>
+      </div>
+      <div class="hero-preview-wrap">
+        <img
+          class="hero-preview"
+          src="/home-hero-shot.webp?v=20260411"
+          alt="GNTD dashboard preview"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>Everything you need in a <span class="highlight">productivity new tab</span></h2>
+        <p>A clean glass dashboard for Chrome, bookmarks, widgets, and focused browsing.</p>
+      </div>
+
+      <div class="grid">
+      <article class="feature">
+        <div class="icon" aria-hidden="true"><img src="/feature-menu.png?v=20260411" alt="" /></div>
+        <h2>Aesthetic Glass Dashboard</h2>
+        <p>Arrange bookmarks and widgets in focused visual boards by topic, project, or daily routine.</p>
+      </article>
+      <article class="feature">
+        <div class="icon" aria-hidden="true"><img src="/feature-thunder.png?v=20260411" alt="" /></div>
+        <h2>Chrome Dashboard Speed</h2>
+        <p>Save any page in seconds and keep your best links inside one fast Chrome new tab workspace.</p>
+      </article>
+      <article class="feature">
+        <div class="icon" aria-hidden="true"><img src="/feature-cloud-computing.png?v=20260411" alt="" /></div>
+        <h2>Cloud Sync</h2>
+        <p>Sign in once and keep your productivity dashboard synced across all your devices.</p>
+      </article>
+      <article class="feature">
+        <div class="icon" aria-hidden="true"><img src="/feature-import.png?v=20260411" alt="" /></div>
+        <h2>Import Bookmarks</h2>
+        <p>Import existing browser bookmarks and start with a clean aesthetic new tab structure.</p>
+      </article>
+      </div>
+    </section>
+
+    <section class="cta" id="faq">
+      <h2>Quick answers before you start</h2>
+      <p>Here are the most common questions new users ask. Open the full FAQ if you need setup, customization, troubleshooting, or privacy details.</p>
+      <div class="faq-preview-grid" aria-label="FAQ preview">
+        <article class="faq-preview-item">
+          <h3>Install</h3>
+          <p>Add GNTD to Chrome from the Web Store.</p>
+        </article>
+        <article class="faq-preview-item">
+          <h3>Open New Tab</h3>
+          <p>Your new tab becomes your personal dashboard.</p>
+        </article>
+        <article class="faq-preview-item">
+          <h3>How do I change the background?</h3>
+          <p>Click the gear icon, open settings, go to Theme, and choose a photo or video from your computer or from a URL.</p>
+        </article>
+      </div>
+      <div class="faq-preview-actions">
+        <a class="btn chrome-cta" href="/links">
+          <img class="chrome-cta-icon" src="/chrome-icon.png?v=20260411" alt="Chrome" />
+          <span>Add to Chrome</span>
+        </a>
+        <a class="btn" href="https://gntd.us/FAQ">
+          <span>Open Full FAQ</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <section class="foot-brand">
+        <p class="name">GNTD</p>
+        <p>Transform your new tab into a clean, organized workspace built for speed and focus.</p>
+      </section>
+
+      <section class="links" aria-label="Footer links">
+        <div>
+          <h3>Product</h3>
+          <a href="#features">Features</a>
+          <a href="https://gntd.us/whatsnew">Whats New</a>
+          <a href="/premium">Pricing</a>
+          <a href="https://gntd.us/FAQ">FAQ</a>
+          <a href="/links">Chrome Web Store</a>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <a href="/signup">Create Account</a>
+          <a href="/login">Sign In</a>
+          <a href="mailto:isma.aka747@gmail.com">Contact</a>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/refund">Refund Policy</a>
+        </div>
+      </section>
+    </footer>
+
+    <div class="copyright">
+      <span>© 2026 GNTD. All rights reserved.</span>
+      <span><a href="/privacy">Privacy</a> <a href="/terms">Terms</a></span>
+    </div>
+  </main>
+  <script nonce="Eoi6p9ou1swJHreXhBULpw==">
+    (() => {
+      const animatedItems = [
+        { selector: ".hero", reveal: "zoom" },
+        { selector: ".hero .eyebrow", reveal: "fade-up" },
+        { selector: ".hero h1", reveal: "fade-up", delay: "1" },
+        { selector: ".hero .lead", reveal: "fade-up", delay: "2" },
+        { selector: ".hero .actions", reveal: "fade-up", delay: "3" },
+        { selector: ".hero-preview-wrap", reveal: "zoom", delay: "2" },
+        { selector: "#features .section-head", reveal: "fade-up" },
+        { selector: ".feature:nth-child(odd)", reveal: "fade-left" },
+        { selector: ".feature:nth-child(even)", reveal: "fade-right" },
+        { selector: ".cta", reveal: "zoom" },
+        { selector: ".faq-preview-item", reveal: "fade-up" },
+        { selector: ".faq-preview-actions", reveal: "fade-up" },
+        { selector: ".foot", reveal: "fade-up" },
+        { selector: ".copyright", reveal: "fade-up" },
+      ];
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const targets = [];
+
+      animatedItems.forEach((item) => {
+        document.querySelectorAll(item.selector).forEach((element, index) => {
+          element.classList.add("reveal-on-scroll");
+          element.dataset.reveal = item.reveal;
+          if (item.delay) {
+            element.dataset.delay = item.delay;
+          } else if (item.selector === ".feature:nth-child(odd)" || item.selector === ".feature:nth-child(even)" || item.selector === ".faq-preview-item") {
+            element.dataset.delay = String(index % 4);
+          }
+          targets.push(element);
+        });
+      });
+
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        targets.forEach((element) => element.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, {
+        rootMargin: "0px 0px -12% 0px",
+        threshold: 0.16,
+      });
+
+      targets.forEach((element) => observer.observe(element));
+    })();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" nonce="Eoi6p9ou1swJHreXhBULpw==" data-cf-beacon='{"version":"2024.11.0","token":"ed805ed17f2a4d7aa34f8e30efee0a3d","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

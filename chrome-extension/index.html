@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Full-screen background -->
+  <div class="bg"></div>
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <button class="sidebar-btn active" id="btn-profile" title="Profile">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    </button>
+    <button class="sidebar-btn" id="btn-apps" title="Apps">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    </button>
+    <button class="sidebar-btn" id="btn-timer" title="Pomodoro Timer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5"/><path d="M12 2.5V5"/></svg>
+    </button>
+    <button class="sidebar-btn" id="btn-settings" title="Settings">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+    <button class="sidebar-btn" id="btn-help" title="Help">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+    </button>
+  </aside>
+
+  <!-- Main Dashboard Content -->
+  <main class="dashboard">
+
+    <!-- Top-Left: Clock + Calendar -->
+    <section class="left-column">
+      <div class="glass-card clock-card">
+        <div class="clock-time" id="clock-time">12:00 AM</div>
+        <div class="clock-date" id="clock-date">Loading...</div>
+      </div>
+      <div class="glass-card calendar-card">
+        <div class="cal-day-name" id="cal-day-name">MONDAY</div>
+        <div class="cal-day-num" id="cal-day-num">1</div>
+        <div class="cal-month" id="cal-month">JAN</div>
+      </div>
+    </section>
+
+    <!-- Top-Center: Welcome + Search -->
+    <section class="center-column">
+      <div class="glass-card search-card">
+        <div class="welcome-row">
+          <span class="welcome-label">Welcome,</span>
+          <span class="welcome-name" id="user-name" title="Click to edit">Rohit Adepu</span>
+        </div>
+        <div class="search-row">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="search-input" placeholder="Search or type a URL" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+    </section>
+
+    <!-- Top-Right: Favorites -->
+    <section class="right-column">
+      <div class="glass-card favorites-card">
+        <div class="favorites-header">
+          <span class="favorites-title">Favorites</span>
+          <button class="add-fav-btn" id="add-fav-btn" title="Add Favorite">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <div class="fav-grid" id="fav-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pomodoro Overlay -->
+  <div class="overlay hidden" id="pomodoro-overlay">
+    <div class="glass-card overlay-card" id="pomodoro-card">
+      <button class="overlay-close" id="pomodoro-close">✕</button>
+      <h2 class="overlay-title">Pomodoro Timer</h2>
+      <div class="pomodoro-display" id="pomodoro-display">25:00</div>
+      <div class="pomodoro-label" id="pomodoro-label">Focus</div>
+      <div class="pomodoro-controls">
+        <button class="pom-btn" id="pom-start">Start</button>
+        <button class="pom-btn pom-reset" id="pom-reset">Reset</button>
+      </div>
+      <div class="pom-modes">
+        <button class="pom-mode active" data-mins="25" data-label="Focus">Focus</button>
+        <button class="pom-mode" data-mins="5" data-label="Short Break">Short Break</button>
+        <button class="pom-mode" data-mins="15" data-label="Long Break">Long Break</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile/Name Edit Overlay -->
+  <div class="overlay hidden" id="profile-overlay">
+    <div class="glass-card overlay-card small-card" id="profile-card">
+      <button class="overlay-close" id="profile-close">✕</button>
+      <h2 class="overlay-title">Edit Profile</h2>
+      <label class="field-label">Your Name</label>
+      <input type="text" id="profile-name-input" class="overlay-input" placeholder="Enter your name">
+      <button class="pom-btn" id="profile-save">Save</button>
+    </div>
+  </div>
+
+  <!-- Add Favorite Overlay -->
+  <div class="overlay hidden" id="addfav-overlay">
+    <div class="glass-card overlay-card small-card">
+      <button class="overlay-close" id="addfav-close">✕</button>
+      <h2 class="overlay-title">Add Favorite</h2>
+      <label class="field-label">Name</label>
+      <input type="text" id="fav-name-input" class="overlay-input" placeholder="e.g. GitHub">
+      <label class="field-label">URL</label>
+      <input type="text" id="fav-url-input" class="overlay-input" placeholder="e.g. https://github.com">
+      <button class="pom-btn" id="addfav-save">Add</button>
+    </div>
+  </div>
+
+  <!-- Settings Overlay -->
+  <div class="overlay hidden" id="settings-overlay">
+    <div class="glass-card overlay-card small-card">
+      <button class="overlay-close" id="settings-close">✕</button>
+      <h2 class="overlay-title">Settings</h2>
+      <label class="field-label">Clock Format</label>
+      <div class="toggle-row">
+        <span>24-Hour</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="clock-24h">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <label class="field-label" style="margin-top:16px">Background</label>
+      <div class="toggle-row">
+        <span>Cosmic Blur</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="bg-blur-toggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

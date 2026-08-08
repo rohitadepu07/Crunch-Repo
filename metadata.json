@@ -1,0 +1,6 @@
+{
+  "name": "New Tab Dashboard Extension",
+  "description": "A modern, glassmorphism-themed New Tab dashboard extension with search, greeting, quick links, and to-do list.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
